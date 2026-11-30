@@ -42,6 +42,8 @@
 
 - Changed the internal JOIN alias concatenation delimiter to prevent accidental collisions with the collection and field names _(thanks to D.Wu for reporting it)_.
 
+- Other minor changes (fixed the search dropdown width to avoid layout jumps, bumped `golang.org/x/*` dependencies, etc.)
+
 
 ## v0.42.3
 
