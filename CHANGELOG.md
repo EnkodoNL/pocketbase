@@ -1,4 +1,4 @@
-## v0.43.0 (WIP)
+## v0.43.0
 
 - Added new `app.Context()` and `app.WithContext(ctx)` methods to normalize how `context.Context` is passed to the `core.App` related methods ([#8374](https://ganigeorgiev.com/pocketbase/discussions/8374)).
     ⚠️ To avoid duplication and ambiguity, the following minor breaking changes were introduced:
