@@ -1,3 +1,18 @@
+## v0.43.1 (WIP)
+
+- Disallow expand of hidden `relation` fields for non-superusers.
+    This was reported as security issue by LLM bot but it is treated as regular bug fix because it has little to no implications _(we already require the user to satisfy the View API rule of the related collection on expand enriching)_.
+    The new extra checks simply prevent exposing that X is related to Y for the case when the user has access to both records.
+    ⚠️ The fix required minor breaking change to the definition of the optional custom callback function passed to `app.ExpandRecord(record, expands, optFetchFunc)`/`app.ExpandRecords(records, expands, optFetchFunc)`:
+    ```go
+    // old
+    optFetchFunc func(relCollection *core.Collection, relIds []string) ([]*Record, error)
+
+    // new (you can access the related collection via relField.CollectionId)
+    optFetchFunc func(relField *core.RelationField, relIds []string) ([]*Record, error)
+    ```
+
+
 ## v0.43.0
 
 - Added new `app.Context()` and `app.WithContext(ctx)` methods to normalize how `context.Context` is passed to the `core.App` related methods ([#8374](https://ganigeorgiev.com/pocketbase/discussions/8374)).
