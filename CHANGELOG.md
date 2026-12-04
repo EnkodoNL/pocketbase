@@ -15,6 +15,8 @@
 
 - Fixed UI logs "Load more" overlap on heavy logging.
 
+- Bumped `modernc.org/sqlite` to 1.64.0 _(minor performance improvements)_.
+
 
 ## v0.43.0
 
