@@ -1,4 +1,4 @@
-## v0.43.1 (WIP)
+## v0.43.1
 
 - Disallow expand of hidden `relation` fields for non-superusers.
     This was reported as security issue by LLM bot but it is treated as regular bug fix because it has little to no implications _(we already require the user to satisfy the View API rule of the related collection on expand enriching)_.
@@ -16,6 +16,8 @@
 - Fixed UI logs "Load more" overlap on heavy logging.
 
 - Bumped `modernc.org/sqlite` to 1.64.0 _(minor performance improvements)_.
+
+- Bumped `golang.org/x/*` dependencies and use Go 1.27.5 to generate the prebuilt binaries since it has some [minor security fixes](https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI/m/aUSQXs10AQA) _(mostly resource exhaustion related)_.
 
 
 ## v0.43.0

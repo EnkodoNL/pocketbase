@@ -40,7 +40,7 @@ export function logsList(logsSettings) {
             );
 
             // prevents new logs to constantly push the old ones to later pages
-            if (page != 1 && data.logs.length > 0) {
+            if (page > 1 && data.logs.length > 0) {
                 normalizedFilter.push(`created <= "${data.logs[0].created}"`);
             }
 
