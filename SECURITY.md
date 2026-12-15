@@ -60,7 +60,7 @@ Over the years we've implemented several extra checks to minimize the risk of Li
 
 This is by design and it is accepted tradeoff between performance, security and usability.
 
-If you are concerned about side-channel attacks based on response timing, disclosure through enumeration, or other similar heuristics, feel free to open a regular public discussion and we can discuss the available options and eventually add extra guards **when it is cheap to implement and doesn't hurt the usability**.
+If you are concerned about side-channel attacks based on response timing, information disclosure through enumeration, or other similar heuristics, feel free to open a regular public discussion and we can evaluate the available options and eventually add extra guards **when it is cheap to implement and doesn't hurt the usability**.
 
 Nevertheless, the general recommendation for situations where you need to store security critical data such as tokens/secrets/codes/etc. is to mark the related collection fields as "Hidden" or move them to a separate restricted collection (and maybe configure a proper rate limit rule to further make such attacks even less practical).
 </details>
