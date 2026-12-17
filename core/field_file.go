@@ -462,22 +462,22 @@ func (f *FileField) validateRecordForFilesOP(app App, record *Record) error {
 	}
 
 	if record.Id == "" {
-		return errors.New("the record doesn't have an id")
+		return validation.Errors{FieldNameId: validation.NewError("validation_missing_id", "The record id is missing.")}
 	}
 
 	textField, ok := record.Collection().Fields.GetByName(FieldNameId).(*TextField)
 	if !ok {
-		return errors.New("expect TextField instance for the id field")
+		return validation.Errors{FieldNameId: errors.New("expect TextField instance for the id field")}
 	}
 
 	err := textField.ValidatePlainValue(record.Id)
 	if err != nil {
-		return err
+		return validation.Errors{FieldNameId: err}
 	}
 
-	_, err = app.FindRecordById(record.Collection(), record.Id)
-	if err == nil {
-		return errors.New("there is already a record with the specified id")
+	err = validators.UniqueId(app.DB(), record.Collection().Name)(record.Id)
+	if err != nil {
+		return validation.Errors{FieldNameId: err}
 	}
 
 	return nil
@@ -487,7 +487,7 @@ func (f *FileField) deleteEmptyRecordDir(app App, record *Record) error {
 	return app.RunInTransaction(func(txApp App) error {
 		err := f.validateRecordForFilesOP(txApp, record)
 		if err != nil {
-			return fmt.Errorf("[validateRecordForFilesOP - deleteEmptyRecordDir] %w", err)
+			return err
 		}
 
 		fsys, err := txApp.NewFilesystem()
@@ -529,7 +529,7 @@ func (f *FileField) rememberFilesToDelete(app App, record *Record, oldValue any)
 func (f *FileField) processFilesToDelete(ctx context.Context, app App, record *Record) error {
 	err := f.validateRecordForFilesOP(app, record)
 	if err != nil {
-		return fmt.Errorf("[validateRecordForFilesOP - processFilesToDelete] %w", err)
+		return err
 	}
 
 	markedForDelete, _ := record.GetRaw(deletedFilesPrefix + f.Name).([]string)
@@ -561,7 +561,7 @@ func (f *FileField) processFilesToUpload(ctx context.Context, app App, record *R
 
 	err := f.validateRecordForFilesOP(app, record)
 	if err != nil {
-		return fmt.Errorf("[validateRecordForFilesOP - processFilesToUpload] %w", err)
+		return err
 	}
 
 	fsys, err := app.NewFilesystem()
@@ -609,7 +609,7 @@ func (f *FileField) deleteNewlyUploadedFiles(ctx context.Context, app App, recor
 
 	err := f.validateRecordForFilesOP(app, record)
 	if err != nil {
-		return nil, fmt.Errorf("[validateRecordForFilesOP - deleteNewlyUploadedFiles] %w", err)
+		return nil, err
 	}
 
 	names := make([]string, len(uploaded))
@@ -636,7 +636,7 @@ func (f *FileField) deleteFilesByNamesList(ctx context.Context, app App, record 
 
 	err := f.validateRecordForFilesOP(app, record)
 	if err != nil {
-		return nil, fmt.Errorf("[validateRecordForFilesOP - deleteFilesByNamesList] %w", err)
+		return nil, err
 	}
 
 	fsys, err := app.NewFilesystem()
