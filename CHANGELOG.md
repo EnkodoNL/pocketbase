@@ -2,9 +2,11 @@
 
 - ⚠️ Fixed security issue related to improper files cleanup on record create failure ([#8384](https://ganigeorgiev.com/pocketbase/discussions/8384)).
 
-- Normalized `record.GetUnsavedFiles(fileName)` to always return an initialized slice for more consistent JSVM APIs.
+- Changed the default `__pbDBOptimize__` cron twice a day instead of once and execute its `PRAGMA optimize` with `0x1fffe` bitmask to enforce checking all tables for analyze.
 
-- Runs the default `__pbDBOptimize__` cron twice a day instead of once and execute its `PRAGMA optimize` with `0x1fffe` bitmask to enforce checking all tables for analyze, not just the recently used ones.
+- Allowed superuser clients to target hidden fields in the realtime subscription filter.
+
+- Normalized `record.GetUnsavedFiles(fileName)` to always return an initialized slice for more consistent JSVM APIs.
 
 
 ## v0.43.1
