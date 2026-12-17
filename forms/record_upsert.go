@@ -828,13 +828,40 @@ func (form *RecordUpsert) Submit(interceptors ...InterceptorFunc[*models.Record]
 	}, interceptors...)
 }
 
+// validateRecordForFilesOP performs minimal checks to ensure that
+// the record can be safely utilized for file operations.
+//
+// This is mostly an extra precaution to prevent misuse and conflicts
+// with the internal expectations in case of custom hooks or skipped validators.
+func (form *RecordUpsert) validateRecordForFilesOP() error {
+	if !form.record.IsNew() {
+		return nil
+	}
+
+	if !form.record.HasId() {
+		return errors.New("the record doesn't have an id")
+	}
+
+	if !idRegex.MatchString(form.record.Id) {
+		return errors.New("the record id is invalid")
+	}
+
+	_, err := form.dao.FindRecordById(form.record.Collection().Id, form.record.Id)
+	if err == nil {
+		return errors.New("there is already a record with the specified id")
+	}
+
+	return nil
+}
+
 func (form *RecordUpsert) processFilesToUpload() ([]string, error) {
 	if len(form.filesToUpload) == 0 {
 		return nil, nil // no parsed file fields
 	}
 
-	if !form.record.HasId() {
-		return nil, errors.New("the record doesn't have an id")
+	err := form.validateRecordForFilesOP()
+	if err != nil {
+		return nil, err
 	}
 
 	fsys, err := form.app.NewFilesystem()
@@ -881,8 +908,9 @@ func (form *RecordUpsert) deleteFilesByNamesList(filenames []string) ([]string, 
 		return filenames, nil // nothing to delete
 	}
 
-	if !form.record.HasId() {
-		return filenames, errors.New("the record doesn't have an id")
+	err := form.validateRecordForFilesOP()
+	if err != nil {
+		return filenames, err
 	}
 
 	isNew := form.record.IsNew()
