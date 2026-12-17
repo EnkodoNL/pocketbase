@@ -1,3 +1,12 @@
+## v0.43.2 (WIP)
+
+- ⚠️ Fixed security issue related to improper files cleanup on record create failure ([#8384](https://ganigeorgiev.com/pocketbase/discussions/8384)).
+
+- Normalized `record.GetUnsavedFiles(fileName)` to always return an initialized slice for more consistent JSVM APIs.
+
+- Runs the default `__pbDBOptimize__` cron twice a day instead of once and execute its `PRAGMA optimize` with `0x1fffe` bitmask to enforce checking all tables for analyze, not just the recently used ones.
+
+
 ## v0.43.1
 
 - Disallow expand of hidden `relation` fields for non-superusers.
