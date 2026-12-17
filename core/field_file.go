@@ -465,7 +465,12 @@ func (f *FileField) validateRecordForFilesOP(app App, record *Record) error {
 		return errors.New("the record doesn't have an id")
 	}
 
-	err := record.Collection().Fields.GetByName(FieldNameId).(*TextField).ValidatePlainValue(record.Id)
+	textField, ok := record.Collection().Fields.GetByName(FieldNameId).(*TextField)
+	if !ok {
+		return errors.New("expect TextField instance for the id field")
+	}
+
+	err := textField.ValidatePlainValue(record.Id)
 	if err != nil {
 		return err
 	}
