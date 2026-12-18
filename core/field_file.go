@@ -527,14 +527,14 @@ func (f *FileField) rememberFilesToDelete(app App, record *Record, oldValue any)
 }
 
 func (f *FileField) processFilesToDelete(ctx context.Context, app App, record *Record) error {
-	err := f.validateRecordForFilesOP(app, record)
-	if err != nil {
-		return err
-	}
-
 	markedForDelete, _ := record.GetRaw(deletedFilesPrefix + f.Name).([]string)
 	if len(markedForDelete) == 0 {
 		return nil
+	}
+
+	err := f.validateRecordForFilesOP(app, record)
+	if err != nil {
+		return err
 	}
 
 	old := list.ToInterfaceSlice(markedForDelete)
@@ -607,11 +607,6 @@ func (f *FileField) deleteNewlyUploadedFiles(ctx context.Context, app App, recor
 		return nil, nil
 	}
 
-	err := f.validateRecordForFilesOP(app, record)
-	if err != nil {
-		return nil, err
-	}
-
 	names := make([]string, len(uploaded))
 	for i, file := range uploaded {
 		names[i] = file.Name
@@ -636,7 +631,7 @@ func (f *FileField) deleteFilesByNamesList(ctx context.Context, app App, record 
 
 	err := f.validateRecordForFilesOP(app, record)
 	if err != nil {
-		return nil, err
+		return filenames, err
 	}
 
 	fsys, err := app.NewFilesystem()
