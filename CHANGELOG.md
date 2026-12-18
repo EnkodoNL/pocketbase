@@ -1,3 +1,8 @@
+## v0.43.3
+
+- (Regression from v0.43.2) Removed the extra empty dir check for new records as it breaks collections with multiple file fields.
+
+
 ## v0.43.2
 
 - ⚠️ Fixed security issue related to improper files handling ([#8384](https://ganigeorgiev.com/pocketbase/discussions/8384)).

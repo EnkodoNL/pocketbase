@@ -572,9 +572,6 @@ func (f *FileField) processFilesToUpload(ctx context.Context, app App, record *R
 	fsys.SetContext(ctx)
 
 	baseFilesPath := record.BaseFilesPath()
-	if record.IsNew() && !fsys.IsEmptyDir(baseFilesPath) {
-		return fmt.Errorf("%s is not empty - new record files upload requires an empty dir", baseFilesPath)
-	}
 
 	var failed []error     // list of upload errors
 	var succeeded []string // list of uploaded file names
