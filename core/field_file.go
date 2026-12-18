@@ -465,17 +465,17 @@ func (f *FileField) validateRecordForFilesOP(app App, record *Record) error {
 		return validation.Errors{FieldNameId: validation.NewError("validation_missing_id", "The record id is missing.")}
 	}
 
-	textField, ok := record.Collection().Fields.GetByName(FieldNameId).(*TextField)
+	idField, ok := record.Collection().Fields.GetByName(FieldNameId).(*TextField)
 	if !ok {
 		return validation.Errors{FieldNameId: errors.New("expect TextField instance for the id field")}
 	}
 
-	err := textField.ValidatePlainValue(record.Id)
+	err := idField.ValidatePlainValue(record.Id)
 	if err != nil {
 		return validation.Errors{FieldNameId: err}
 	}
 
-	err = validators.UniqueId(app.DB(), record.Collection().Name)(record.Id)
+	err = validators.UniqueId(app.DB(), record.TableName())(record.Id)
 	if err != nil {
 		return validation.Errors{FieldNameId: err}
 	}
