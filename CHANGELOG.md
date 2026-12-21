@@ -1,3 +1,10 @@
+## v0.43.4 (WIP)
+
+- Added optional modern browser's `Sec-Fetch-Site` check for the All-in-one OAuth2 flow as an extra precaution.
+
+- Other minor improvements (fixed large buttons multi-line text style).
+
+
 ## v0.43.3
 
 - (Regression from v0.43.2) Removed the extra empty dir check for new records as it breaks collections with multiple file fields.
