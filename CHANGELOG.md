@@ -2,7 +2,9 @@
 
 - Added optional modern browser's `Sec-Fetch-Site` check for the All-in-one OAuth2 flow as an extra precaution.
 
-- Other minor improvements (fixed large buttons multi-line text style).
+- Added new system `tokenKeyChanged:true` prop on auth record update to signal clients that the previous tokens were invalidated ([#8392](https://ganigeorgiev.com/pocketbase/discussions/8392)).
+
+- Other minor improvements (fixed large buttons multi-line text style, updated npm deps, etc.).
 
 
 ## v0.43.3
