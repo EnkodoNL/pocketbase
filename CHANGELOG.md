@@ -19,7 +19,9 @@
 
 - Added optional `Sec-Fetch-Site` browser check for the All-in-one OAuth2 flow as an extra protection when supported _(aka. ask the user for confirmation before completing the OAuth2 request if detected that it was initiated from a different host)_.
 
-- Other minor improvements (fixed large buttons multi-line text style, increased the default local search history entries to 30, updated npm deps, etc.).
+- Updated goja and its dependencies _(minor and obscure JS execution fixes)_.
+
+- Other minor improvements _(fixed large buttons multi-line text style, increased the default local search history entries to 30, updated npm deps, etc.)_.
 
 
 ## v0.43.3
