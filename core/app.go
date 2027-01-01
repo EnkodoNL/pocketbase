@@ -684,7 +684,7 @@ type App interface {
 	//
 	//	requestInfo, _ := e.RequestInfo()
 	//	record, _ := app.FindRecordById("example", "RECORD_ID")
-	//	rule := types.Pointer("@request.auth.id != '' || status = 'public'")
+	//	rule := new("@request.auth.id != '' || status = 'public'")
 	//	// ... or use one of the record collection's rule, eg. record.Collection().ViewRule
 	//
 	//	if ok, _ := app.CanAccessRecord(record, requestInfo, rule); ok { ... }

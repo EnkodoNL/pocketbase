@@ -13,7 +13,6 @@ import (
 	"ganigeorgiev.com/pocketbase/pocketbase/apis"
 	"ganigeorgiev.com/pocketbase/pocketbase/core"
 	"ganigeorgiev.com/pocketbase/pocketbase/tests"
-	"ganigeorgiev.com/pocketbase/pocketbase/tools/types"
 )
 
 func TestFileToken(t *testing.T) {
@@ -415,7 +414,7 @@ func TestFileDownload(t *testing.T) {
 				if err != nil {
 					t.Fatalf("Failed to fetch mock collection: %v", err)
 				}
-				c.ViewRule = types.Pointer("")
+				c.ViewRule = new("")
 				if err := app.UnsafeWithoutHooks().Save(c); err != nil {
 					t.Fatalf("Failed to update mock collection: %v", err)
 				}
@@ -437,7 +436,7 @@ func TestFileDownload(t *testing.T) {
 				if err != nil {
 					t.Fatalf("Failed to fetch mock collection: %v", err)
 				}
-				c.ViewRule = types.Pointer("@request.auth.verified = true")
+				c.ViewRule = new("@request.auth.verified = true")
 				if err := app.UnsafeWithoutHooks().Save(c); err != nil {
 					t.Fatalf("Failed to update mock collection: %v", err)
 				}
@@ -456,7 +455,7 @@ func TestFileDownload(t *testing.T) {
 				if err != nil {
 					t.Fatalf("Failed to fetch mock collection: %v", err)
 				}
-				c.ViewRule = types.Pointer("@request.auth.verified = false")
+				c.ViewRule = new("@request.auth.verified = false")
 				if err := app.UnsafeWithoutHooks().Save(c); err != nil {
 					t.Fatalf("Failed to update mock collection: %v", err)
 				}

@@ -11,7 +11,6 @@ import (
 	"ganigeorgiev.com/pocketbase/pocketbase/core"
 	"ganigeorgiev.com/pocketbase/pocketbase/tests"
 	"ganigeorgiev.com/pocketbase/pocketbase/tools/auth"
-	"ganigeorgiev.com/pocketbase/pocketbase/tools/types"
 )
 
 func TestCollectionAuthOptionsValidate(t *testing.T) {
@@ -36,7 +35,7 @@ func TestCollectionAuthOptionsValidate(t *testing.T) {
 			name: "empty authRule",
 			collection: func(app core.App) (*core.Collection, error) {
 				c := core.NewAuthCollection("new_auth")
-				c.AuthRule = types.Pointer("")
+				c.AuthRule = new("")
 				return c, nil
 			},
 			expectedErrors: []string{},
@@ -45,7 +44,7 @@ func TestCollectionAuthOptionsValidate(t *testing.T) {
 			name: "invalid authRule",
 			collection: func(app core.App) (*core.Collection, error) {
 				c := core.NewAuthCollection("new_auth")
-				c.AuthRule = types.Pointer("missing != ''")
+				c.AuthRule = new("missing != ''")
 				return c, nil
 			},
 			expectedErrors: []string{"authRule"},
@@ -54,7 +53,7 @@ func TestCollectionAuthOptionsValidate(t *testing.T) {
 			name: "valid authRule",
 			collection: func(app core.App) (*core.Collection, error) {
 				c := core.NewAuthCollection("new_auth")
-				c.AuthRule = types.Pointer("id != ''")
+				c.AuthRule = new("id != ''")
 				return c, nil
 			},
 			expectedErrors: []string{},
@@ -74,7 +73,7 @@ func TestCollectionAuthOptionsValidate(t *testing.T) {
 			name: "empty manageRule",
 			collection: func(app core.App) (*core.Collection, error) {
 				c := core.NewAuthCollection("new_auth")
-				c.ManageRule = types.Pointer("")
+				c.ManageRule = new("")
 				return c, nil
 			},
 			expectedErrors: []string{"manageRule"},
@@ -83,7 +82,7 @@ func TestCollectionAuthOptionsValidate(t *testing.T) {
 			name: "invalid manageRule",
 			collection: func(app core.App) (*core.Collection, error) {
 				c := core.NewAuthCollection("new_auth")
-				c.ManageRule = types.Pointer("missing != ''")
+				c.ManageRule = new("missing != ''")
 				return c, nil
 			},
 			expectedErrors: []string{"manageRule"},
@@ -92,7 +91,7 @@ func TestCollectionAuthOptionsValidate(t *testing.T) {
 			name: "valid manageRule",
 			collection: func(app core.App) (*core.Collection, error) {
 				c := core.NewAuthCollection("new_auth")
-				c.ManageRule = types.Pointer("id != ''")
+				c.ManageRule = new("id != ''")
 				return c, nil
 			},
 			expectedErrors: []string{},
@@ -972,7 +971,7 @@ func TestOAuth2ProviderConfigInitProvider(t *testing.T) {
 				TokenURL:     "test_TokenURL",
 				UserInfoURL:  "test_UserInfoURL",
 				DisplayName:  "test_DisplayName",
-				PKCE:         types.Pointer(true),
+				PKCE:         new(true),
 			},
 			core.OAuth2ProviderConfig{
 				Name:         "missing",
@@ -982,7 +981,7 @@ func TestOAuth2ProviderConfigInitProvider(t *testing.T) {
 				TokenURL:     "test_TokenURL",
 				UserInfoURL:  "test_UserInfoURL",
 				DisplayName:  "test_DisplayName",
-				PKCE:         types.Pointer(true),
+				PKCE:         new(true),
 			},
 			true,
 		},
@@ -999,7 +998,7 @@ func TestOAuth2ProviderConfigInitProvider(t *testing.T) {
 				TokenURL:     "https://gitlab.com/oauth/token",
 				UserInfoURL:  "https://gitlab.com/api/v4/user",
 				DisplayName:  "GitLab",
-				PKCE:         types.Pointer(true),
+				PKCE:         new(true),
 			},
 			false,
 		},
@@ -1013,7 +1012,7 @@ func TestOAuth2ProviderConfigInitProvider(t *testing.T) {
 				TokenURL:     "test_TokenURL",
 				UserInfoURL:  "test_UserInfoURL",
 				DisplayName:  "test_DisplayName",
-				PKCE:         types.Pointer(true),
+				PKCE:         new(true),
 				Extra:        map[string]any{"a": 1},
 			},
 			core.OAuth2ProviderConfig{
@@ -1024,7 +1023,7 @@ func TestOAuth2ProviderConfigInitProvider(t *testing.T) {
 				TokenURL:     "test_TokenURL",
 				UserInfoURL:  "test_UserInfoURL",
 				DisplayName:  "test_DisplayName",
-				PKCE:         types.Pointer(true),
+				PKCE:         new(true),
 				Extra:        map[string]any{"a": 1},
 			},
 			false,

@@ -16,7 +16,6 @@ import (
 	"ganigeorgiev.com/pocketbase/pocketbase/core"
 	"ganigeorgiev.com/pocketbase/pocketbase/tests"
 	"ganigeorgiev.com/pocketbase/pocketbase/tools/subscriptions"
-	"ganigeorgiev.com/pocketbase/pocketbase/tools/types"
 )
 
 func TestRealtimeConnect(t *testing.T) {
@@ -617,7 +616,7 @@ func TestRealtimeRecordHiddenFields(t *testing.T) {
 
 	// create temp collection with hidden fields
 	testCollection := core.NewBaseCollection("test_realtime")
-	testCollection.ListRule = types.Pointer("@request.auth.id != ''")
+	testCollection.ListRule = new("@request.auth.id != ''")
 	testCollection.Fields.Add(
 		&core.TextField{Name: "public"},
 		&core.TextField{Name: "hidden", Hidden: true},
@@ -1198,8 +1197,8 @@ func TestRealtimeRecordResolve(t *testing.T) {
 			// create new test collection with public read access
 			testCollection := core.NewBaseCollection(testCollectionName)
 			testCollection.Fields.Add(&core.AutodateField{Name: "created", OnCreate: true, OnUpdate: true})
-			testCollection.ListRule = types.Pointer("")
-			testCollection.ViewRule = types.Pointer("")
+			testCollection.ListRule = new("")
+			testCollection.ViewRule = new("")
 			err := testApp.Save(testCollection)
 			if err != nil {
 				t.Fatal(err)

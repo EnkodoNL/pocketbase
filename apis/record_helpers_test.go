@@ -67,7 +67,7 @@ func TestEnrichRecords(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	demo4.ViewRule = types.Pointer("@request.context = 'expand'")
+	demo4.ViewRule = new("@request.context = 'expand'")
 	if err := app.Save(demo4); err != nil {
 		t.Fatal(err)
 	}
@@ -423,17 +423,17 @@ func TestRecordAuthResponseAuthRuleCheck(t *testing.T) {
 		},
 		{
 			"empty rule",
-			types.Pointer(""),
+			new(""),
 			false,
 		},
 		{
 			"false rule",
-			types.Pointer("1=2"),
+			new("1=2"),
 			true,
 		},
 		{
 			"true rule",
-			types.Pointer("1=1"),
+			new("1=1"),
 			false,
 		},
 	}
@@ -534,7 +534,7 @@ func TestRecordAuthResponseAuthAlertCheck(t *testing.T) {
 			}
 
 			user.Collection().MFA.Enabled = false
-			user.Collection().AuthRule = types.Pointer("")
+			user.Collection().AuthRule = new("")
 			user.Collection().AuthAlert.Enabled = s.enabled
 
 			// ensure that there are no other auth origins

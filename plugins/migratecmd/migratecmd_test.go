@@ -404,10 +404,10 @@ func init() {
 
 			collection := core.NewAuthCollection("new_name")
 			collection.System = true
-			collection.ListRule = types.Pointer("@request.auth.id != '' && 1 > 0 || 'backtick`test' = 0")
-			collection.ViewRule = types.Pointer(`id = "1"`)
+			collection.ListRule = new("@request.auth.id != '' && 1 > 0 || 'backtick`test' = 0")
+			collection.ViewRule = new(`id = "1"`)
 			collection.Indexes = types.JSONArray[string]{"create index test on new_name (id)"}
-			collection.ManageRule = types.Pointer("1 != 2")
+			collection.ManageRule = new("1 != 2")
 			//  should be ignored
 			collection.OAuth2.Providers = []core.OAuth2ProviderConfig{{Name: "gitlab", ClientId: "abc", ClientSecret: "123"}}
 			testSecret := strings.Repeat("a", 30)
@@ -845,10 +845,10 @@ func init() {
 
 			// create dummy collection
 			collection := core.NewAuthCollection("test123")
-			collection.ListRule = types.Pointer("@request.auth.id != '' && 1 > 0 || 'backtick`test' = 0")
-			collection.ViewRule = types.Pointer(`id = "1"`)
+			collection.ListRule = new("@request.auth.id != '' && 1 > 0 || 'backtick`test' = 0")
+			collection.ViewRule = new(`id = "1"`)
 			collection.Indexes = types.JSONArray[string]{"create index test on test123 (id)"}
-			collection.ManageRule = types.Pointer("1 != 2")
+			collection.ManageRule = new("1 != 2")
 			if err := app.Save(collection); err != nil {
 				t.Fatalf("Failed to save dummy collection, got: %v", err)
 			}
@@ -1194,13 +1194,13 @@ func init() {
 
 			// create dummy collection
 			collection := core.NewAuthCollection("test123")
-			collection.ListRule = types.Pointer("@request.auth.id != '' && 1 != 2")
-			collection.ViewRule = types.Pointer(`id = "1"`)
-			collection.UpdateRule = types.Pointer(`id = "2"`)
+			collection.ListRule = new("@request.auth.id != '' && 1 != 2")
+			collection.ViewRule = new(`id = "1"`)
+			collection.UpdateRule = new(`id = "2"`)
 			collection.CreateRule = nil
-			collection.DeleteRule = types.Pointer(`id = "3"`)
+			collection.DeleteRule = new(`id = "3"`)
 			collection.Indexes = types.JSONArray[string]{"create index test1 on test123 (f1_name)"}
-			collection.ManageRule = types.Pointer("1 != 2")
+			collection.ManageRule = new("1 != 2")
 			collection.Fields.Add(&core.TextField{
 				Id:       "f1_id",
 				Name:     "f1_name",
@@ -1209,7 +1209,7 @@ func init() {
 			collection.Fields.Add(&core.NumberField{
 				Id:   "f2_id",
 				Name: "f2_name",
-				Min:  types.Pointer(10.0),
+				Min:  new(10.0),
 			})
 			collection.Fields.Add(&core.BoolField{
 				Id:   "f3_id",
@@ -1230,10 +1230,10 @@ func init() {
 
 			// update the dummy collection
 			collection.Name = "test123_update"
-			collection.ListRule = types.Pointer("@request.auth.id != ''")
-			collection.ViewRule = types.Pointer(`id = "1"`) // no change
-			collection.UpdateRule = types.Pointer(`id = "2_update"`)
-			collection.CreateRule = types.Pointer(`id = "nil_update"`)
+			collection.ListRule = new("@request.auth.id != ''")
+			collection.ViewRule = new(`id = "1"`) // no change
+			collection.UpdateRule = new(`id = "2_update"`)
+			collection.CreateRule = new(`id = "nil_update"`)
 			collection.DeleteRule = nil
 			collection.Indexes = types.JSONArray[string]{
 				"create index test1 on test123_update (f1_name)",

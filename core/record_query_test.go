@@ -12,7 +12,6 @@ import (
 	"ganigeorgiev.com/pocketbase/pocketbase/core"
 	"ganigeorgiev.com/pocketbase/pocketbase/tests"
 	"ganigeorgiev.com/pocketbase/pocketbase/tools/dbutils"
-	"ganigeorgiev.com/pocketbase/pocketbase/tools/types"
 )
 
 func TestRecordQueryWithDifferentCollectionValues(t *testing.T) {
@@ -1077,7 +1076,7 @@ func TestCanAccessRecord(t *testing.T) {
 			&core.RequestInfo{
 				Auth: superuser,
 			},
-			types.Pointer("id = ''"), // the filter rule should be ignored
+			new("id = ''"), // the filter rule should be ignored
 			true,
 			false,
 		},
@@ -1087,7 +1086,7 @@ func TestCanAccessRecord(t *testing.T) {
 			&core.RequestInfo{
 				Auth: superuser,
 			},
-			types.Pointer("id ?!@ 1"), // the filter rule should be ignored
+			new("id ?!@ 1"), // the filter rule should be ignored
 			true,
 			false,
 		},
@@ -1103,7 +1102,7 @@ func TestCanAccessRecord(t *testing.T) {
 			"as guest with empty rule",
 			record,
 			&core.RequestInfo{},
-			types.Pointer(""),
+			new(""),
 			true,
 			false,
 		},
@@ -1111,7 +1110,7 @@ func TestCanAccessRecord(t *testing.T) {
 			"as guest with invalid rule",
 			record,
 			&core.RequestInfo{},
-			types.Pointer("id ?!@ 1"),
+			new("id ?!@ 1"),
 			false,
 			true,
 		},
@@ -1119,7 +1118,7 @@ func TestCanAccessRecord(t *testing.T) {
 			"as guest with mismatched rule",
 			record,
 			&core.RequestInfo{},
-			types.Pointer("@request.auth.id != ''"),
+			new("@request.auth.id != ''"),
 			false,
 			false,
 		},
@@ -1129,7 +1128,7 @@ func TestCanAccessRecord(t *testing.T) {
 			&core.RequestInfo{
 				Body: map[string]any{"test": 1},
 			},
-			types.Pointer("@request.auth.id != '' || @request.body.test = 1"),
+			new("@request.auth.id != '' || @request.body.test = 1"),
 			true,
 			false,
 		},
@@ -1149,7 +1148,7 @@ func TestCanAccessRecord(t *testing.T) {
 			&core.RequestInfo{
 				Auth: user,
 			},
-			types.Pointer(""),
+			new(""),
 			true,
 			false,
 		},
@@ -1159,7 +1158,7 @@ func TestCanAccessRecord(t *testing.T) {
 			&core.RequestInfo{
 				Auth: user,
 			},
-			types.Pointer("id ?!@ 1"),
+			new("id ?!@ 1"),
 			false,
 			true,
 		},
@@ -1170,7 +1169,7 @@ func TestCanAccessRecord(t *testing.T) {
 				Auth: user,
 				Body: map[string]any{"test": 1},
 			},
-			types.Pointer("@request.auth.id != '' && @request.body.test > 1"),
+			new("@request.auth.id != '' && @request.body.test > 1"),
 			false,
 			false,
 		},
@@ -1181,7 +1180,7 @@ func TestCanAccessRecord(t *testing.T) {
 				Auth: user,
 				Body: map[string]any{"test": 2},
 			},
-			types.Pointer("@request.auth.id != '' && @request.body.test > 1"),
+			new("@request.auth.id != '' && @request.body.test > 1"),
 			true,
 			false,
 		},

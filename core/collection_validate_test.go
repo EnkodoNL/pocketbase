@@ -5,7 +5,6 @@ import (
 
 	"ganigeorgiev.com/pocketbase/pocketbase/core"
 	"ganigeorgiev.com/pocketbase/pocketbase/tests"
-	"ganigeorgiev.com/pocketbase/pocketbase/tools/types"
 )
 
 func TestCollectionValidate(t *testing.T) {
@@ -32,16 +31,16 @@ func TestCollectionValidate(t *testing.T) {
 				c.Id = "invalid_id ?!@#$"
 				c.Name = "invalid_name ?!@#$"
 				c.Type = "invalid_type"
-				c.ListRule = types.Pointer("missing = '123'")
-				c.ViewRule = types.Pointer("missing = '123'")
-				c.CreateRule = types.Pointer("missing = '123'")
-				c.UpdateRule = types.Pointer("missing = '123'")
-				c.DeleteRule = types.Pointer("missing = '123'")
+				c.ListRule = new("missing = '123'")
+				c.ViewRule = new("missing = '123'")
+				c.CreateRule = new("missing = '123'")
+				c.UpdateRule = new("missing = '123'")
+				c.DeleteRule = new("missing = '123'")
 				c.Indexes = []string{"create index '' on '' ()"}
 
 				// type specific fields
-				c.ViewQuery = "invalid"                       // should be ignored
-				c.AuthRule = types.Pointer("missing = '123'") // should be ignored
+				c.ViewQuery = "invalid"             // should be ignored
+				c.AuthRule = new("missing = '123'") // should be ignored
 
 				return c, nil
 			},
@@ -58,8 +57,8 @@ func TestCollectionValidate(t *testing.T) {
 				c.Indexes = []string{"create index '' on '' ()"}
 
 				// type specific fields
-				c.ViewQuery = "invalid"                       // should be ignored
-				c.AuthRule = types.Pointer("missing = '123'") // should be ignored
+				c.ViewQuery = "invalid"             // should be ignored
+				c.AuthRule = new("missing = '123'") // should be ignored
 
 				return c, nil
 			},
@@ -73,7 +72,7 @@ func TestCollectionValidate(t *testing.T) {
 
 				// type specific fields
 				c.ViewQuery = "invalid"
-				c.AuthRule = types.Pointer("missing = '123'") // should be ignored
+				c.AuthRule = new("missing = '123'") // should be ignored
 
 				return c, nil
 			},
@@ -87,7 +86,7 @@ func TestCollectionValidate(t *testing.T) {
 
 				// type specific fields
 				c.ViewQuery = "invalid" // should be ignored
-				c.AuthRule = types.Pointer("missing = '123'")
+				c.AuthRule = new("missing = '123'")
 
 				return c, nil
 			},
@@ -316,11 +315,11 @@ func TestCollectionValidate(t *testing.T) {
 			name: "invalid base rules",
 			collection: func(app core.App) (*core.Collection, error) {
 				c := core.NewBaseCollection("new")
-				c.ListRule = types.Pointer("!invalid")
-				c.ViewRule = types.Pointer("missing = 123")
-				c.CreateRule = types.Pointer("id = 123 && missing = 456")
-				c.UpdateRule = types.Pointer("@request.body.missing:changed = false")
-				c.DeleteRule = types.Pointer("(id=123")
+				c.ListRule = new("!invalid")
+				c.ViewRule = new("missing = 123")
+				c.CreateRule = new("id = 123 && missing = 456")
+				c.UpdateRule = new("@request.body.missing:changed = false")
+				c.DeleteRule = new("(id=123")
 				return c, nil
 			},
 			expectedErrors: []string{"listRule", "viewRule", "createRule", "updateRule", "deleteRule"},
@@ -330,11 +329,11 @@ func TestCollectionValidate(t *testing.T) {
 			collection: func(app core.App) (*core.Collection, error) {
 				c := core.NewBaseCollection("new")
 				c.Fields.Add(&core.TextField{Name: "f1"}) // dummy field to ensure that new fields can be referenced
-				c.ListRule = types.Pointer("")
-				c.ViewRule = types.Pointer("f1 = 123")
-				c.CreateRule = types.Pointer("id = 123 && f1 = 456")
-				c.UpdateRule = types.Pointer("(id = 123 && @request.body.f1:changed = false)")
-				c.DeleteRule = types.Pointer("f1 = 123")
+				c.ListRule = new("")
+				c.ViewRule = new("f1 = 123")
+				c.CreateRule = new("id = 123 && f1 = 456")
+				c.UpdateRule = new("(id = 123 && @request.body.f1:changed = false)")
+				c.DeleteRule = new("f1 = 123")
 				return c, nil
 			},
 			expectedErrors: []string{},
@@ -344,11 +343,11 @@ func TestCollectionValidate(t *testing.T) {
 			collection: func(app core.App) (*core.Collection, error) {
 				c := core.NewViewCollection("new")
 				c.ViewQuery = "select 1 as id, 'text' as f1"
-				c.ListRule = types.Pointer("id = 123")
-				c.ViewRule = types.Pointer("f1 = 456")
-				c.CreateRule = types.Pointer("")
-				c.UpdateRule = types.Pointer("")
-				c.DeleteRule = types.Pointer("")
+				c.ListRule = new("id = 123")
+				c.ViewRule = new("f1 = 456")
+				c.CreateRule = new("")
+				c.UpdateRule = new("")
+				c.DeleteRule = new("")
 				return c, nil
 			},
 			expectedErrors: []string{"createRule", "updateRule", "deleteRule"},
@@ -358,8 +357,8 @@ func TestCollectionValidate(t *testing.T) {
 			collection: func(app core.App) (*core.Collection, error) {
 				c := core.NewViewCollection("new")
 				c.ViewQuery = "select 1 as id, 'text' as f1"
-				c.ListRule = types.Pointer("id = 1")
-				c.ViewRule = types.Pointer("f1 = 456")
+				c.ListRule = new("id = 1")
+				c.ViewRule = new("f1 = 456")
 				return c, nil
 			},
 			expectedErrors: []string{},
@@ -369,11 +368,11 @@ func TestCollectionValidate(t *testing.T) {
 			collection: func(app core.App) (*core.Collection, error) {
 				c, _ := app.FindCollectionByNameOrId("users")
 				c.Fields.Add(&core.TextField{Name: "f1"}) // dummy field to ensure that new fields can be referenced
-				c.ListRule = types.Pointer("id = 1")
-				c.ViewRule = types.Pointer("f1 = 456")
-				c.CreateRule = types.Pointer("id = 123 && f1 = 456")
-				c.UpdateRule = types.Pointer("(id = 123)")
-				c.DeleteRule = types.Pointer("f1 = 123")
+				c.ListRule = new("id = 1")
+				c.ViewRule = new("f1 = 456")
+				c.CreateRule = new("id = 123 && f1 = 456")
+				c.UpdateRule = new("(id = 123)")
+				c.DeleteRule = new("f1 = 123")
 				return c, nil
 			},
 			expectedErrors: []string{},
@@ -382,13 +381,13 @@ func TestCollectionValidate(t *testing.T) {
 			name: "changing system collection api rules",
 			collection: func(app core.App) (*core.Collection, error) {
 				c, _ := app.FindCollectionByNameOrId(core.CollectionNameSuperusers)
-				c.ListRule = types.Pointer("1 = 1")
-				c.ViewRule = types.Pointer("1 = 1")
-				c.CreateRule = types.Pointer("1 = 1")
-				c.UpdateRule = types.Pointer("1 = 1")
-				c.DeleteRule = types.Pointer("1 = 1")
-				c.ManageRule = types.Pointer("1 = 1")
-				c.AuthRule = types.Pointer("1 = 1")
+				c.ListRule = new("1 = 1")
+				c.ViewRule = new("1 = 1")
+				c.CreateRule = new("1 = 1")
+				c.UpdateRule = new("1 = 1")
+				c.DeleteRule = new("1 = 1")
+				c.ManageRule = new("1 = 1")
+				c.AuthRule = new("1 = 1")
 				return c, nil
 			},
 			expectedErrors: []string{

@@ -6,7 +6,6 @@ import (
 
 	"ganigeorgiev.com/pocketbase/pocketbase/core"
 	"ganigeorgiev.com/pocketbase/pocketbase/tests"
-	"ganigeorgiev.com/pocketbase/pocketbase/tools/types"
 )
 
 func TestNumberFieldBaseMethods(t *testing.T) {
@@ -138,7 +137,7 @@ func TestNumberFieldValidateValue(t *testing.T) {
 		},
 		{
 			"< min",
-			&core.NumberField{Name: "test", Min: types.Pointer(2.0)},
+			&core.NumberField{Name: "test", Min: new(2.0)},
 			func() *core.Record {
 				record := core.NewRecord(collection)
 				record.SetRaw("test", 1.0)
@@ -148,7 +147,7 @@ func TestNumberFieldValidateValue(t *testing.T) {
 		},
 		{
 			">= min",
-			&core.NumberField{Name: "test", Min: types.Pointer(2.0)},
+			&core.NumberField{Name: "test", Min: new(2.0)},
 			func() *core.Record {
 				record := core.NewRecord(collection)
 				record.SetRaw("test", 2.0)
@@ -158,7 +157,7 @@ func TestNumberFieldValidateValue(t *testing.T) {
 		},
 		{
 			"> max",
-			&core.NumberField{Name: "test", Max: types.Pointer(2.0)},
+			&core.NumberField{Name: "test", Max: new(2.0)},
 			func() *core.Record {
 				record := core.NewRecord(collection)
 				record.SetRaw("test", 3.0)
@@ -168,7 +167,7 @@ func TestNumberFieldValidateValue(t *testing.T) {
 		},
 		{
 			"<= max",
-			&core.NumberField{Name: "test", Max: types.Pointer(2.0)},
+			&core.NumberField{Name: "test", Max: new(2.0)},
 			func() *core.Record {
 				record := core.NewRecord(collection)
 				record.SetRaw("test", 2.0)
@@ -241,7 +240,7 @@ func TestNumberFieldValidateSettings(t *testing.T) {
 				return &core.NumberField{
 					Id:   "test",
 					Name: "test",
-					Min:  types.Pointer(1.2),
+					Min:  new(1.2),
 				}
 			},
 			[]string{},
@@ -253,7 +252,7 @@ func TestNumberFieldValidateSettings(t *testing.T) {
 					Id:      "test",
 					Name:    "test",
 					OnlyInt: true,
-					Min:     types.Pointer(1.2),
+					Min:     new(1.2),
 				}
 			},
 			[]string{"min"},
@@ -265,7 +264,7 @@ func TestNumberFieldValidateSettings(t *testing.T) {
 					Id:      "test",
 					Name:    "test",
 					OnlyInt: true,
-					Min:     types.Pointer(1.0),
+					Min:     new(1.0),
 				}
 			},
 			[]string{},
@@ -276,7 +275,7 @@ func TestNumberFieldValidateSettings(t *testing.T) {
 				return &core.NumberField{
 					Id:   "test",
 					Name: "test",
-					Max:  types.Pointer(1.2),
+					Max:  new(1.2),
 				}
 			},
 			[]string{},
@@ -288,7 +287,7 @@ func TestNumberFieldValidateSettings(t *testing.T) {
 					Id:      "test",
 					Name:    "test",
 					OnlyInt: true,
-					Max:     types.Pointer(1.2),
+					Max:     new(1.2),
 				}
 			},
 			[]string{"max"},
@@ -300,7 +299,7 @@ func TestNumberFieldValidateSettings(t *testing.T) {
 					Id:      "test",
 					Name:    "test",
 					OnlyInt: true,
-					Max:     types.Pointer(1.0),
+					Max:     new(1.0),
 				}
 			},
 			[]string{},
@@ -311,8 +310,8 @@ func TestNumberFieldValidateSettings(t *testing.T) {
 				return &core.NumberField{
 					Id:   "test",
 					Name: "test",
-					Min:  types.Pointer(2.0),
-					Max:  types.Pointer(0.0),
+					Min:  new(2.0),
+					Max:  new(0.0),
 				}
 			},
 			[]string{"max"},
@@ -323,8 +322,8 @@ func TestNumberFieldValidateSettings(t *testing.T) {
 				return &core.NumberField{
 					Id:   "test",
 					Name: "test",
-					Min:  types.Pointer(0.0),
-					Max:  types.Pointer(-1.0),
+					Min:  new(0.0),
+					Max:  new(-1.0),
 				}
 			},
 			[]string{"max"},
@@ -335,8 +334,8 @@ func TestNumberFieldValidateSettings(t *testing.T) {
 				return &core.NumberField{
 					Id:   "test",
 					Name: "test",
-					Min:  types.Pointer(2.0),
-					Max:  types.Pointer(2.0),
+					Min:  new(2.0),
+					Max:  new(2.0),
 				}
 			},
 			[]string{},
@@ -347,8 +346,8 @@ func TestNumberFieldValidateSettings(t *testing.T) {
 				return &core.NumberField{
 					Id:   "test",
 					Name: "test",
-					Min:  types.Pointer(2.0),
-					Max:  types.Pointer(3.0),
+					Min:  new(2.0),
+					Max:  new(3.0),
 				}
 			},
 			[]string{},

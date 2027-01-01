@@ -6,7 +6,6 @@ import (
 	"runtime"
 
 	"ganigeorgiev.com/pocketbase/pocketbase/core"
-	"ganigeorgiev.com/pocketbase/pocketbase/tools/types"
 )
 
 // Register is a short alias for `AppMigrations.Register()`
@@ -122,8 +121,8 @@ func createMFAsCollection(txApp core.App) error {
 	col.System = true
 
 	ownerRule := "@request.auth.id != '' && recordRef = @request.auth.id && collectionRef = @request.auth.collectionId"
-	col.ListRule = types.Pointer(ownerRule)
-	col.ViewRule = types.Pointer(ownerRule)
+	col.ListRule = new(ownerRule)
+	col.ViewRule = new(ownerRule)
 
 	col.Fields.Add(&core.TextField{
 		Name:     "collectionRef",
@@ -161,8 +160,8 @@ func createOTPsCollection(txApp core.App) error {
 	col.System = true
 
 	ownerRule := "@request.auth.id != '' && recordRef = @request.auth.id && collectionRef = @request.auth.collectionId"
-	col.ListRule = types.Pointer(ownerRule)
-	col.ViewRule = types.Pointer(ownerRule)
+	col.ListRule = new(ownerRule)
+	col.ViewRule = new(ownerRule)
 
 	col.Fields.Add(&core.TextField{
 		Name:     "collectionRef",
@@ -207,9 +206,9 @@ func createAuthOriginsCollection(txApp core.App) error {
 	col.System = true
 
 	ownerRule := "@request.auth.id != '' && recordRef = @request.auth.id && collectionRef = @request.auth.collectionId"
-	col.ListRule = types.Pointer(ownerRule)
-	col.ViewRule = types.Pointer(ownerRule)
-	col.DeleteRule = types.Pointer(ownerRule)
+	col.ListRule = new(ownerRule)
+	col.ViewRule = new(ownerRule)
+	col.DeleteRule = new(ownerRule)
 
 	col.Fields.Add(&core.TextField{
 		Name:     "collectionRef",
@@ -247,9 +246,9 @@ func createExternalAuthsCollection(txApp core.App) error {
 	col.System = true
 
 	ownerRule := "@request.auth.id != '' && recordRef = @request.auth.id && collectionRef = @request.auth.collectionId"
-	col.ListRule = types.Pointer(ownerRule)
-	col.ViewRule = types.Pointer(ownerRule)
-	col.DeleteRule = types.Pointer(ownerRule)
+	col.ListRule = new(ownerRule)
+	col.ViewRule = new(ownerRule)
+	col.DeleteRule = new(ownerRule)
 
 	col.Fields.Add(&core.TextField{
 		Name:     "collectionRef",
@@ -316,11 +315,11 @@ func createUsersCollection(txApp core.App) error {
 	users := core.NewAuthCollection("users", "_pb_users_auth_")
 
 	ownerRule := "id = @request.auth.id"
-	users.ListRule = types.Pointer(ownerRule)
-	users.ViewRule = types.Pointer(ownerRule)
-	users.CreateRule = types.Pointer("")
-	users.UpdateRule = types.Pointer(ownerRule)
-	users.DeleteRule = types.Pointer(ownerRule)
+	users.ListRule = new(ownerRule)
+	users.ViewRule = new(ownerRule)
+	users.CreateRule = new("")
+	users.UpdateRule = new(ownerRule)
+	users.DeleteRule = new(ownerRule)
 
 	users.Fields.Add(&core.TextField{
 		Name: "name",

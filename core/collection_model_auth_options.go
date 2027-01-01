@@ -13,7 +13,6 @@ import (
 	"ganigeorgiev.com/pocketbase/pocketbase/tools/auth"
 	"ganigeorgiev.com/pocketbase/pocketbase/tools/list"
 	"ganigeorgiev.com/pocketbase/pocketbase/tools/security"
-	"ganigeorgiev.com/pocketbase/pocketbase/tools/types"
 	"github.com/spf13/cast"
 )
 
@@ -52,7 +51,7 @@ func (m *Collection) setDefaultAuthOptions() {
 		VerificationTemplate:       defaultVerificationTemplate,
 		ResetPasswordTemplate:      defaultResetPasswordTemplate,
 		ConfirmEmailChangeTemplate: defaultConfirmEmailChangeTemplate,
-		AuthRule:                   types.Pointer(""),
+		AuthRule:                   new(""),
 		AuthAlert: AuthAlertConfig{
 			Enabled:       true,
 			EmailTemplate: defaultAuthAlertTemplate,

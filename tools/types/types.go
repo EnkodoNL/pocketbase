@@ -3,6 +3,8 @@
 package types
 
 // Pointer is a generic helper that returns val as *T.
+//
+// Deprecated: Replace types.Pointer(val) with new(val).
 func Pointer[T any](val T) *T {
 	return &val
 }

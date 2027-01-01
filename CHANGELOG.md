@@ -2,6 +2,9 @@
 
 - Minor fixes (fixed UI list item hover flickering).
 
+- Soft-deprecated `types.Pointer(val)` in favour of Go 1.26's `new(val)`.
+
+
 ## v0.44.0
 
 - Added new system `tokenKeyChanged:true` prop on auth record update to signal clients that the previous tokens were invalidated ([#8392](https://ganigeorgiev.com/pocketbase/discussions/8392)).

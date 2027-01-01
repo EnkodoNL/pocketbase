@@ -839,13 +839,13 @@ func TestCollectionDBExport(t *testing.T) {
 			c.Id = "test_id"
 			c.Name = "test_name"
 			c.System = true
-			c.ListRule = types.Pointer("1=1")
-			c.ViewRule = types.Pointer("1=2")
-			c.CreateRule = types.Pointer("1=3")
-			c.UpdateRule = types.Pointer("1=4")
-			c.DeleteRule = types.Pointer("1=5")
-			c.ManageRule = types.Pointer("1=6")
-			c.ViewRule = types.Pointer("1=7")
+			c.ListRule = new("1=1")
+			c.ViewRule = new("1=2")
+			c.CreateRule = new("1=3")
+			c.UpdateRule = new("1=4")
+			c.DeleteRule = new("1=5")
+			c.ManageRule = new("1=6")
+			c.ViewRule = new("1=7")
 			c.Created = date
 			c.Updated = date
 			c.Indexes = types.JSONArray[string]{"CREATE INDEX idx1 on test_name(id)", "CREATE INDEX idx2 on test_name(id)"}

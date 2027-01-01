@@ -15,7 +15,6 @@ import (
 	"ganigeorgiev.com/pocketbase/pocketbase/core"
 	"ganigeorgiev.com/pocketbase/pocketbase/tests"
 	"ganigeorgiev.com/pocketbase/pocketbase/tools/router"
-	"ganigeorgiev.com/pocketbase/pocketbase/tools/types"
 )
 
 func TestRecordCrudList(t *testing.T) {
@@ -275,7 +274,7 @@ func TestRecordCrudList(t *testing.T) {
 				// mock hidden field
 				col.Fields.GetByName("title").SetHidden(true)
 
-				col.ListRule = types.Pointer("title ~ 'test'")
+				col.ListRule = new("title ~ 'test'")
 
 				if err = app.Save(col); err != nil {
 					t.Fatal(err)
@@ -1802,7 +1801,7 @@ func TestRecordCrudCreate(t *testing.T) {
 				if err != nil {
 					t.Fatalf("failed to find demo3 collection: %v", err)
 				}
-				collection.CreateRule = types.Pointer("@request.body.testPayload != 123")
+				collection.CreateRule = new("@request.body.testPayload != 123")
 				if err := app.Save(collection); err != nil {
 					t.Fatalf("failed to update demo3 collection create rule: %v", err)
 				}
@@ -1824,7 +1823,7 @@ func TestRecordCrudCreate(t *testing.T) {
 				if err != nil {
 					t.Fatalf("failed to find demo3 collection: %v", err)
 				}
-				collection.CreateRule = types.Pointer("@request.body.testPayload = 123")
+				collection.CreateRule = new("@request.body.testPayload = 123")
 				if err := app.Save(collection); err != nil {
 					t.Fatalf("failed to update demo3 collection create rule: %v", err)
 				}
@@ -2843,7 +2842,7 @@ func TestRecordCrudUpdate(t *testing.T) {
 				if err != nil {
 					t.Fatalf("failed to find demo3 collection: %v", err)
 				}
-				collection.UpdateRule = types.Pointer("@request.body.testPayload != 123")
+				collection.UpdateRule = new("@request.body.testPayload != 123")
 				if err := app.Save(collection); err != nil {
 					t.Fatalf("failed to update demo3 collection update rule: %v", err)
 				}
@@ -2865,7 +2864,7 @@ func TestRecordCrudUpdate(t *testing.T) {
 				if err != nil {
 					t.Fatalf("failed to find demo3 collection: %v", err)
 				}
-				collection.UpdateRule = types.Pointer("@request.body.testPayload = 123")
+				collection.UpdateRule = new("@request.body.testPayload = 123")
 				if err := app.Save(collection); err != nil {
 					t.Fatalf("failed to update demo3 collection update rule: %v", err)
 				}
