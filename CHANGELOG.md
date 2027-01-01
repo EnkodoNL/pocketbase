@@ -1,8 +1,8 @@
 ## v0.44.1 (WIP)
 
-- Minor fixes (fixed UI list item hover flickering).
-
 - Soft-deprecated `types.Pointer(val)` in favour of Go 1.26's `new(val)`.
+
+- Minor fixes (fixed UI list item hover flickering, capped the optional OIDC JWK request body size read to ~2MB, etc.).
 
 
 ## v0.44.0

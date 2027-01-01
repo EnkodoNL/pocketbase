@@ -89,7 +89,7 @@ func Fetch(ctx context.Context, jwksURL string, kid string) (*JWK, error) {
 	}
 	defer res.Body.Close()
 
-	rawBody, err := io.ReadAll(res.Body)
+	rawBody, err := io.ReadAll(io.LimitReader(res.Body, 2<<20))
 	if err != nil {
 		return nil, err
 	}
