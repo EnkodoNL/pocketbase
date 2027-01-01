@@ -1,3 +1,7 @@
+## v0.44.1 (WIP)
+
+- Minor fixes (fixed UI list item hover flickering).
+
 ## v0.44.0
 
 - Added new system `tokenKeyChanged:true` prop on auth record update to signal clients that the previous tokens were invalidated ([#8392](https://ganigeorgiev.com/pocketbase/discussions/8392)).
